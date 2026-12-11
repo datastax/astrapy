@@ -51,12 +51,8 @@ class TestDataAPITimestamp:
         )
 
         # (not: DataAPITimestamp is not supposed to respect sub-millisecond precision.)
-        dt1 = datetime.datetime(
-            2024, 10, 27, 11, 22, 33, 831000, tzinfo=datetime.timezone.utc
-        )
-        assert dt1 == DataAPITimestamp.from_datetime(dt1).to_datetime(
-            tz=datetime.timezone.utc
-        )
+        dt1 = datetime.datetime(2024, 10, 27, 11, 22, 33, 831000, tzinfo=datetime.UTC)
+        assert dt1 == DataAPITimestamp.from_datetime(dt1).to_datetime(tz=datetime.UTC)
 
         # out-of-ranges
         ts_y00009_bc = DataAPITimestamp(Y1_1_1_MILLIS - TEN_YEARS_MILLIS)
@@ -83,9 +79,7 @@ class TestDataAPITimestamp:
         assert _year_to_unix_timestamp_ms_backward(1970) == 0
         assert _year_to_unix_timestamp_ms(1970) == 0
         for y in range(1, 10000, 15):
-            py_y = datetime.datetime(y, 1, 1, 0, 0, 0).replace(
-                tzinfo=datetime.timezone.utc
-            )
+            py_y = datetime.datetime(y, 1, 1, 0, 0, 0).replace(tzinfo=datetime.UTC)
             py_ts_s = py_y.timestamp()
             util_ts_ms = _year_to_unix_timestamp_ms(y)
             assert py_ts_s * 1000 == util_ts_ms
@@ -202,7 +196,7 @@ class TestDataAPITimestamp:
                     for millisecond in [0, 789]:
                         py_dt_0 = datetime.datetime(
                             year, 4, 27, 12, 34, 56, millisecond * 1000
-                        ).replace(tzinfo=datetime.timezone.utc)
+                        ).replace(tzinfo=datetime.UTC)
                         py_dt = py_dt_0 - datetime.timedelta(
                             hours=offset_hour,
                             minutes=offset_minute,
@@ -270,7 +264,7 @@ class TestDataAPITimestamp:
                                     test_m,
                                     test_s,
                                     test_us,
-                                    tzinfo=datetime.timezone.utc,
+                                    tzinfo=datetime.UTC,
                                 )
                                 dapi_ts = DataAPITimestamp.from_datetime(test_dt)
                                 dapi_tuple = dapi_ts.timetuple()
@@ -291,9 +285,7 @@ class TestDataAPITimestamp:
                                 assert (
                                     abs(
                                         (
-                                            dapi_ts.to_datetime(
-                                                tz=datetime.timezone.utc
-                                            )
+                                            dapi_ts.to_datetime(tz=datetime.UTC)
                                             - test_dt
                                         ).total_seconds()
                                     )

@@ -198,7 +198,7 @@ OUTPUT_NONCUSTOMTYPES_ROW_TO_POSTPROCESS = {
 
 EXPECTED_NONCUSTOMTYPES_POSTPROCESSED_ROW = {
     "p_timestamp": datetime.datetime(
-        2015, 5, 3, 13, 30, 54, 234000, tzinfo=datetime.timezone.utc
+        2015, 5, 3, 13, 30, 54, 234000, tzinfo=datetime.UTC
     ),
     "somevector": bytes_to_floats(
         convert_ejson_binary_object_to_bytes({"$binary": "PczMzb5MzM0+mZma"})
@@ -285,9 +285,7 @@ INPUT_ROW_TO_PREPROCESS = {
     "DataAPITimestamp": DataAPITimestamp(-65403045296110),  # "-103-06-17T07:25:03.890Z"
     "DataAPIDate": DataAPIDate(1724, 4, 22),  # Kant's date of birth
     "DataAPITime": DataAPITime(4, 5, 6, 789000000),
-    "d.datetime": datetime.datetime(
-        1724, 4, 22, 4, 5, 6, 789000, tzinfo=datetime.timezone.utc
-    ),
+    "d.datetime": datetime.datetime(1724, 4, 22, 4, 5, 6, 789000, tzinfo=datetime.UTC),
     "d.date": datetime.date(1724, 4, 22),
     "d.time": datetime.time(4, 5, 6, 789000),
     "Decimal": decimal.Decimal("123.456"),
@@ -520,7 +518,7 @@ class TestTableConverters:
             options=defaultSerdesOptions.with_override(
                 SerdesOptions(
                     custom_datatypes_in_reading=False,
-                    datetime_tzinfo=datetime.timezone.utc,
+                    datetime_tzinfo=datetime.UTC,
                 ),
             ),
             similarity_pseudocolumn=None,
@@ -599,7 +597,7 @@ class TestTableConverters:
             options=defaultSerdesOptions.with_override(
                 SerdesOptions(
                     custom_datatypes_in_reading=False,
-                    datetime_tzinfo=datetime.timezone.utc,
+                    datetime_tzinfo=datetime.UTC,
                 ),
             ),
         )

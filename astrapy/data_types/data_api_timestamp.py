@@ -336,12 +336,12 @@ class DataAPITimestamp:
             # convert into a timestamp, part 2: the rest (taking care of offset as well)
             ref_year = 1972 if _is_leap_year(year) else 1971
             year_start_date = datetime.datetime(ref_year, 1, 1, 0, 0, 0, 0).replace(
-                tzinfo=datetime.timezone.utc
+                tzinfo=datetime.UTC
             )
             offset_delta = datetime.timedelta(hours=offset_hour, minutes=offset_minute)
             year_reset_date = datetime.datetime(
                 ref_year, month, day, hour, minute, second, millisecond * 1000
-            ).replace(tzinfo=datetime.timezone.utc)
+            ).replace(tzinfo=datetime.UTC)
             in_year_timestamp_ms = int(
                 (year_reset_date - offset_delta - year_start_date).total_seconds()
                 * 1000

@@ -35,7 +35,7 @@ NONVECTOR_DB_TYPE_STRINGS = ["nonvector", "non_vector", "non vector", "non-vecto
 def _failsafe_parse_date(date_string: str | None) -> datetime.datetime | None:
     try:
         return DataAPITimestamp.from_string(date_string or "").to_datetime(
-            tz=datetime.timezone.utc
+            tz=datetime.UTC
         )
     except ValueError:
         return None

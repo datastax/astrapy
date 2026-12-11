@@ -253,7 +253,7 @@ FULL_AR_ROW_NONCUSTOMTYPED = {
     "p_time": datetime.time(11, 22, 33, 456),
     # datetime in Python's stdlib is lossy after milliseconds:
     "p_timestamp": datetime.datetime(
-        2021, 11, 21, 15, 34, 44, 123000, tzinfo=datetime.timezone.utc
+        2021, 11, 21, 15, 34, 44, 123000, tzinfo=datetime.UTC
     ),
     "p_tinyint": 7,
     "p_varint": 10293,
@@ -300,9 +300,9 @@ ALLMAPS_STDLIB_ROW = {
         datetime.time(12, 0): datetime.time(23, 59, 59, 999999),
     },
     "timestamp_map": {
-        datetime.datetime(
-            2025, 1, 1, 12, 0, tzinfo=datetime.timezone.utc
-        ): datetime.datetime(2026, 1, 1, 12, 0, tzinfo=datetime.timezone.utc),
+        datetime.datetime(2025, 1, 1, 12, 0, tzinfo=datetime.UTC): datetime.datetime(
+            2026, 1, 1, 12, 0, tzinfo=datetime.UTC
+        ),
     },
     "uuid_map": {
         UUID("123e4567-e89b-12d3-a456-426614174000"): UUID(

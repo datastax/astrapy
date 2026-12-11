@@ -71,8 +71,8 @@ SOME_PCU_GROUP_DESCRIPTOR_KWARGS = {
     "max": 20,
     "reserved": 15,
     "description": "the_description",
-    "created_at": datetime.datetime(2021, 6, 1, 12, 0, 0, tzinfo=datetime.timezone.utc),
-    "updated_at": datetime.datetime(2025, 6, 1, 12, 0, 0, tzinfo=datetime.timezone.utc),
+    "created_at": datetime.datetime(2021, 6, 1, 12, 0, 0, tzinfo=datetime.UTC),
+    "updated_at": datetime.datetime(2025, 6, 1, 12, 0, 0, tzinfo=datetime.UTC),
     "created_by": "the_created_by",
     "updated_by": "the_updated_by",
     "status": "the_status",
@@ -121,12 +121,8 @@ SOME_PCU_GROUP_DESCRIPTOR_KWARGS_NORESERVED = {
     "min": 1,
     "max": 1,
     "description": "A transient PCU group for testing the client",
-    "created_at": datetime.datetime(
-        2026, 6, 23, 21, 12, 6, tzinfo=datetime.timezone.utc
-    ),
-    "updated_at": datetime.datetime(
-        2026, 6, 23, 21, 12, 6, tzinfo=datetime.timezone.utc
-    ),
+    "created_at": datetime.datetime(2026, 6, 23, 21, 12, 6, tzinfo=datetime.UTC),
+    "updated_at": datetime.datetime(2026, 6, 23, 21, 12, 6, tzinfo=datetime.UTC),
     "created_by": "umWGYUwuxFvQKBKPAHwHjKef",
     "updated_by": "umWGYUwuxFvQKBKPAHwHjKef",
     "status": "CREATED",

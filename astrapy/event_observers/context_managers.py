@@ -16,9 +16,8 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
-from typing import Protocol, TypeVar
+from typing import Protocol, Self, TypeVar
 
-from typing_extensions import Self
 from uuid6 import uuid7
 
 from astrapy.api_options import APIOptions
