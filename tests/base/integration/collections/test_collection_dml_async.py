@@ -15,7 +15,7 @@
 from __future__ import annotations
 
 import os
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
@@ -734,7 +734,7 @@ class TestCollectionDMLAsync:
                     for item in doc["f"]:
                         assert item in d_items_noncustom
                 elif isinstance(doc["f"], DataAPITimestamp):
-                    assert doc["f"].to_datetime(tz=timezone.utc) in d_items_noncustom
+                    assert doc["f"].to_datetime(tz=UTC) in d_items_noncustom
                 else:
                     assert doc["f"] in d_items_noncustom
 
@@ -1246,7 +1246,7 @@ class TestCollectionDMLAsync:
                 serdes_options=SerdesOptions(custom_datatypes_in_reading=True),
             ),
         )
-        the_dtime = datetime(2000, 1, 1, 10, 11, 12, 123000, tzinfo=timezone.utc)
+        the_dtime = datetime(2000, 1, 1, 10, 11, 12, 123000, tzinfo=UTC)
         the_date = date(1998, 12, 31)
 
         # read path
@@ -1950,7 +1950,7 @@ class TestCollectionDMLAsync:
         async_empty_collection: DefaultAsyncCollection,
     ) -> None:
         d_a_ts = DataAPITimestamp.from_string("1999-11-30T00:00:00.000Z")
-        tz = timezone.utc
+        tz = UTC
         at_document = {
             "_id": UUID("1f009012-ff61-646d-8c70-5d87cfbdee0b"),
             "int": 1,
