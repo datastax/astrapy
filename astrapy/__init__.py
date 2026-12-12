@@ -16,8 +16,7 @@ from __future__ import annotations
 
 import importlib.metadata
 import os
-
-import toml
+import tomllib
 
 
 def get_version() -> str:
@@ -33,13 +32,12 @@ def get_version() -> str:
 
         # Read the pyproject.toml file and get the version from the appropriate section
         try:
-            with open(pyproject_path, encoding="utf-8") as pyproject:
+            with open(pyproject_path, "rb") as pyproject:
                 # Load the pyproject.toml file as a dictionary
-                file_contents = pyproject.read()
-                pyproject_data = toml.loads(file_contents)
+                pyproject_data = tomllib.load(pyproject)
 
                 # Return the version from the 'project' section
-                return str(pyproject_data["tool"]["project"]["version"])
+                return pyproject_data["project"]["version"]
 
         # If the pyproject.toml file does not exist or the version is not found, return unknown
         except (FileNotFoundError, KeyError):
