@@ -14,7 +14,7 @@ jobs:
     - name: Set up Python + uv
       uses: "./.github/actions/uv_setup"
       with:
-        python-version: ${{ matrix.python-version }}
+        python-version: "3.15"
 
     - name: Install OSV
       shell: bash
