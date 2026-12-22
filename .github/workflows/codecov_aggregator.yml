@@ -67,6 +67,10 @@ jobs:
       ASTRA_DB_APPLICATION_TOKEN: ${{ secrets.ASTRA_DB_APPLICATION_TOKEN }}
       ASTRA_DB_API_ENDPOINT: ${{ secrets.ASTRA_DB_API_ENDPOINT }}
 
+  osv_scan:
+    uses: ./.github/workflows/osv_scan.yml
+    if: ${{ github.event.action != 'closed' }}
+
   aggregate:
     runs-on: ubuntu-latest
     needs: [main_it, local_it, ut]
